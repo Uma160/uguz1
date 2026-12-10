@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exchange Radar — Неоновый конвертер</title>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow-bg"></div>
+  
+  <button id="themeToggle" class="theme-toggle"><i class='bx bx-moon'></i></button>
+  
+  <header>
+    <h1><i class='bx bx-radar bx-spin-hover'></i> Exchange Radar</h1>
+    <p class="subtitle">Следи за курсами в реальном времени</p>
+  </header>
+
+  <main>
+    <section class="converter-section glass-panel">
+      <h2><i class='bx bx-transfer-alt'></i> Калькулятор</h2>
+      <div class="converter">
+        <select id="baseCurrency">
+          <option value="KGS">KGS — Сом</option>
+          <option value="USD">USD — Доллар</option>
+          <option value="EUR">EUR — Евро</option>
+          <option value="KZT">KZT — Тенге</option>
+          <option value="RUB">RUB — Рубль</option>
+        </select>
+        <input type="number" id="amount" value="100" min="0">
+        <span class="eq-icon"><i class='bx bx-equalizer'></i></span>
+        <input type="text" id="result" readonly>
+        <select id="targetCurrency">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="KZT">KZT</option>
+          <option value="RUB">RUB</option>
+          <option value="KGS">KGS</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="rates-section glass-panel">
+      <h2><i class='bx bx-list-ul'></i> Курсы к KGS</h2>
+      <div id="ratesList" class="rates-list"></div>
+      <button id="exportBtn" class="export-btn"><i class='bx bx-download'></i> Экспорт в CSV</button>
+    </section>
+
+    <section class="search-section glass-panel">
+      <h2><i class='bx bx-search-alt'></i> Поиск страны</h2>
+      <div class="search-box">
+        <input type="text" id="countrySearch" placeholder="Например: Канада, Япония...">
+        <button id="searchCountryBtn"><i class='bx bx-search'></i></button>
+      </div>
+      <div id="countryResult" class="country-result hidden"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
